@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Navbar with Bootstrap</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* Custom styles for e-commerce feel */
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .navbar {
+            background-color: #343a40; /* Dark theme */
+        }
+        .search-toggle {
+            display: none;
+            cursor: pointer;
+        }
+        /* Show search icon on mobile */
+        @media (max-width: 991.98px) {
+            .search-toggle {
+                display: block;
+            }
+            .navbar .d-flex {
+                display: none !important; /* Hide desktop search on mobile */
+            }
+        }
+        .product-card {
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <!-- Logo/Brand -->
+            <a class="navbar-brand" href="#">E-Shop</a>
+            
+            <!-- Search Icon for Mobile -->
+            <div class="search-toggle ms-auto me-2" data-bs-toggle="modal" data-bs-target="#searchModal">
+                <i class="bi bi-search text-white" style="font-size: 1.5rem;"></i>
+            </div>
+            
+            <!-- Toggle button for mobile (hamburger) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Desktop Navbar Links and Search -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Account</a>
+                    </li>
+                </ul>
+                <!-- Search Bar for Desktop -->
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search products..." aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content: Product Grid -->
+    <main class="container my-4">
+        <h2 class="text-center mb-4">Our Products</h2>
+        <div class="row" id="productGrid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Search Modal for Mobile -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="searchModalLabel">Search Products</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" placeholder="Search for products..." aria-label="Search" id="searchInput">
+                            <button class="btn btn-outline-secondary" type="button" onclick="performSearch()">Search</button>
+                        </div>
+                    </form>
+                    <!-- Search Results -->
+                    <div id="searchResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productDetailModalLabel">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="productDetailBody">
+                    <!-- Product details will be inserted here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offcanvas Sidebar for Mobile (No Search Here) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Shop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Cart</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Account</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample list of 20 products with descriptions
+        const products = [
+            { name: "Wireless Headphones", category: "Electronics", price: 99.99, image: "https://via.placeholder.com/300x200?text=Headphones", description: "High-quality wireless headphones with noise cancellation and long battery life." },
+            { name: "Gaming Laptop", category: "Electronics", price: 1299.99, image: "https://via.placeholder.com/300x200?text=Laptop", description: "Powerful gaming laptop with high-end graphics and fast processing." },
+            { name: "Smartphone Case", category: "Accessories", price: 19.99, image: "https://via.placeholder.com/300x200?text=Case", description: "Durable protective case for smartphones with stylish design." },
+            { name: "Running Shoes", category: "Clothing", price: 79.99, image: "https://via.placeholder.com/300x200?text=Shoes", description: "Comfortable running shoes with excellent cushioning and support." },
+            { name: "Coffee Maker", category: "Home Appliances", price: 49.99, image: "https://via.placeholder.com/300x200?text=Coffee+Maker", description: "Automatic coffee maker for brewing fresh coffee at home." },
+            { name: "Bluetooth Speaker", category: "Electronics", price: 39.99, image: "https://via.placeholder.com/300x200?text=Speaker", description: "Portable Bluetooth speaker with waterproof design and great sound." },
+            { name: "T-Shirt", category: "Clothing", price: 14.99, image: "https://via.placeholder.com/300x200?text=T-Shirt", description: "Cotton t-shirt available in various colors and sizes." },
+            { name: "Tablet", category: "Electronics", price: 299.99, image: "https://via.placeholder.com/300x200?text=Tablet", description: "Lightweight tablet with high-resolution display and long battery." },
+            { name: "Backpack", category: "Accessories", price: 29.99, image: "https://via.placeholder.com/300x200?text=Backpack", description: "Spacious backpack perfect for school or travel." },
+            { name: "Microwave Oven", category: "Home Appliances", price: 89.99, image: "https://via.placeholder.com/300x200?text=Microwave", description: "Compact microwave oven with multiple cooking functions." },
+            { name: "Smart Watch", category: "Electronics", price: 199.99, image: "https://via.placeholder.com/300x200?text=Watch", description: "Smart watch with fitness tracking and notifications." },
+            { name: "Jeans", category: "Clothing", price: 49.99, image: "https://via.placeholder.com/300x200?text=Jeans", description: "Classic denim jeans in various fits and washes." },
+            { name: "Desk Lamp", category: "Home Appliances", price: 24.99, image: "https://via.placeholder.com/300x200?text=Lamp", description: "Adjustable desk lamp with LED lighting." },
+            { name: "Wireless Mouse", category: "Electronics", price: 19.99, image: "https://via.placeholder.com/300x200?text=Mouse", description: "Ergonomic wireless mouse with precise tracking." },
+            { name: "Sunglasses", category: "Accessories", price: 34.99, image: "https://via.placeholder.com/300x200?text=Sunglasses", description: "Stylish sunglasses with UV protection." },
+            { name: "Blender", category: "Home Appliances", price: 59.99, image: "https://via.placeholder.com/300x200?text=Blender", description: "High-speed blender for smoothies and more." },
+            { name: "Hoodie", category: "Clothing", price: 39.99, image: "https://via.placeholder.com/300x200?text=Hoodie", description: "Comfortable hoodie with hood and pockets." },
+            { name: "Earbuds", category: "Electronics", price: 49.99, image: "https://via.placeholder.com/300x200?text=Earbuds", description: "Wireless earbuds with excellent sound quality." },
+            { name: "Water Bottle", category: "Accessories", price: 9.99, image: "https://via.placeholder.com/300x200?text=Bottle", description: "Insulated water bottle to keep drinks cold." },
+            { name: "Toaster", category: "Home Appliances", price: 29.99, image: "https://via.placeholder.com/300x200?text=Toaster", description: "Two-slice toaster with adjustable settings." }
+        ];
+
+        // Function to display all products on the main page
+        function displayProducts(productList = products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            productList.forEach(product => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-3 col-md-6 col-sm-12 product-card';
+                col.innerHTML = `
+                    <div class="card h-100" onclick="showProductDetails('${product.name}')">
+                        <img src="${product.image}" class="card-img-top product-img" alt="${product.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">Category: ${product.category}</p>
+                            <p class="card-text"><strong>$${product.price}</strong></p>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('${product.name}')">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        // Function to show product details in modal
+        function showProductDetails(productName) {
+            const product = products.find(p => p.name === productName);
+            if (product) {
+                const detailBody = document.getElementById('productDetailBody');
+                detailBody.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="${product.image}" class="img-fluid" alt="${product.name}">
+                        </div>
+                        <div class="col-md-6">
+                            <h4>${product.name}</h4>
+                            <p><strong>Category:</strong> ${product.category}</p>
+                            <p><strong>Price:</strong> $${product.price}</p>
+                            <p><strong>Description:</strong> ${product.description}</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('addToCartBtn').onclick = () => addToCart(product.name);
+                const modal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+                modal.show();
+            }
+        }
+
+        // Function to add to cart (placeholder)
+        function addToCart(productName) {
+            alert(`${productName} added to cart!`);
+            // In a real app, update cart state or redirect to cart page.
+        }
+
+        // Function for search
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsDiv = document.getElementById('searchResults');
+            if (query.trim() === '') {
+                resultsDiv.innerHTML = '<p>Please enter a search term.</p>';
+                return;
+            }
+            // Filter products by name or category
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query)
+            );
+            if (filteredProducts.length === 0) {
+                resultsDiv.innerHTML = '<p>No products found.</p>';
+            } else {
+                let html = '<h6>Search Results:</h6>';
+                filteredProducts.forEach(product => {
+                    html += `
+                        <div class="product-item" onclick="showProductDetails('${product.name}')">
+                            <strong>${product.name}</strong><br>
+                            Category: ${product.category}<br>
+                            Price: $${product.price}<br>
+                            <button class="btn btn-sm btn-primary mt-1">View Details</button>
+                        </div>
+                    `;
+                });
+                resultsDiv.innerHTML = html;
+            }
+        }
+
+        // Load products on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            displayProducts();
+        });
+    </script>
+</body>
+</html>
